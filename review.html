@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر المادة — مراجعة النسخة v5</title>
+<style>
+  :root{
+    --ink:#3b1d07; --ink2:#6b3410; --cream:#fff8e7; --gold:#f5a623;
+    --line:#e6cfa8; --bg:#20130a; --ok:#2f9e14; --warn:#c96f06;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);
+       font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;line-height:1.6}
+  header{padding:22px 20px 16px;background:linear-gradient(180deg,#2b1a0c,#20130a);
+         border-bottom:2px solid var(--gold)}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:#f0d9b5;font-size:15px;margin:0}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badge{background:#3a2410;border:1px solid #6b4a24;border-radius:999px;
+         padding:5px 12px;font-size:13px;color:#ffe9bd}
+  .badge.ok{border-color:#2f9e14;color:#bff0a8}
+  main{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+  .card{background:#2a1a0d;border:1px solid #4a3018;border-radius:14px;padding:16px 18px;margin:14px 0}
+  h2{font-size:19px;margin:0 0 10px;color:#ffd98a}
+  ul{margin:8px 0 0;padding-inline-start:22px}
+  li{margin:6px 0}
+  .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;
+         border:2px solid var(--gold);border-radius:14px;overflow:hidden}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  a.btn{display:inline-block;background:var(--gold);color:#2a1503;text-decoration:none;
+        font-weight:700;padding:10px 18px;border-radius:10px}
+  a.btn.alt{background:#3a2410;color:#ffe9bd;border:1px solid #6b4a24;font-weight:600}
+  code{background:#1a0f07;border:1px solid #4a3018;border-radius:6px;padding:2px 6px;font-size:13px;direction:ltr;display:inline-block}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{border:1px solid #4a3018;padding:8px 10px;text-align:right}
+  th{background:#3a2410;color:#ffd98a;font-weight:600}
+  .muted{color:#c9ab84;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>مختبر المادة — النسخة v5</h1>
+    <p class="sub">نسخة المراجعة: الأساس v4 المسلّمة لمحمد + عالم ٣ «فرز الجرار» وعالم ٤ «اختيار العدسة» مندمجين.</p>
+    <div class="badges">
+      <span class="badge ok">١٢/١٢ مستوى اتجربوا بسحب حقيقي</span>
+      <span class="badge ok">صفر أخطاء كونسول</span>
+      <span class="badge">٥ عوالم × ٦ مستويات = ٣٠ مستوى</span>
+      <span class="badge">v5 · ٢٦ ديسمبر ٢٠٢٦</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>اللعبة</h2>
+    <div class="frame">
+      <iframe src="./matter-lab-v5.html" title="مختبر المادة v5" allow="fullscreen"></iframe>
+    </div>
+    <div class="row">
+      <a class="btn" href="./matter-lab-v5.html" target="_blank" rel="noopener">افتح اللعبة في صفحة كاملة</a>
+      <span class="muted">لو الشاشة صغيرة، لفّ الموبايل بالعرض.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>اللي اتغيّر في v5</h2>
+    <ul>
+      <li>عالم ٣ «فرز الجرار»: ٦ مستويات، سحب كل جسم إلى جرّته (صلب / سائل / غاز).</li>
+      <li>عالم ٤ «اختيار العدسة»: ٦ مستويات × ٣ أسئلة، سحب العدسة على الاختيار الصح.</li>
+      <li>الاتنين بقوا بينفتحوا من خريطة v4 الخمس عوالم، وبنفس شريط اللعبة الموحّد (نجوم، مهمة، تلميح، إعادة، حركات).</li>
+      <li>باقي العوالم (١، ٢، ٥) زي ما هي — الكود بتاعها ما اتغيّرش.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>سجل المراجعة</h2>
+    <table>
+      <tr><th>الفحص</th><th>النتيجة</th></tr>
+      <tr><td>عالم ٣ — ٦ مستويات، سحب حقيقي</td><td>٦/٦ عدّت · شاشة فوز لكل مستوى · ٣ نجوم</td></tr>
+      <tr><td>عالم ٤ — ٦ مستويات (١٨ سؤال)</td><td>٦/٦ عدّت · شاشة فوز لكل مستوى</td></tr>
+      <tr><td>«التالي» بعد الفوز</td><td>بيفتح المستوى اللي بعده فعلًا، وبعد آخر مستوى بيروح لشاشة التأمل</td></tr>
+      <tr><td>شاشة الخسارة</td><td>ظهرت بعد ٦ رميات غلط · «إعادة» رجّعت نفس المستوى · «متابعة» كمّلت نفس المستوى</td></tr>
+      <tr><td>البلاطات (أول/وسط/آخر بلاطة)</td><td>بتفتح المشهد الصح بالمستوى الصح في العالمين</td></tr>
+      <tr><td>عالم ١ وعالم ٢ بعد الدمج</td><td>بيفتحوا وبيشتغلوا عادي</td></tr>
+      <tr><td>الكونسول</td><td>صفر أخطاء</td></tr>
+    </table>
+    <p class="muted">الاختبار اتعمل بكروم على مقاس ١٦٠٠×٩٠٠ بسحب مواس حقيقي (ضغط/تحريك/إفلات) مش استدعاء دوال.</p>
+  </div>
+
+  <div class="card">
+    <h2>ملفات الصفحة</h2>
+    <p>الصفحة محتاجة الملفين في نفس الفولدر:</p>
+    <p><code>review.html</code> — الصفحة دي<br><code>matter-lab-v5.html</code> — اللعبة</p>
+  </div>
+</main>
+</body>
+</html>
