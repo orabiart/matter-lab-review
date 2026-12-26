@@ -419,7 +419,9 @@ function worldComplete(id) {
 }
 function worldUnlocked(id) {
   const wd = worldData(id);
-  return !!(wd.steps && wd.steps.length);
+  if (!(wd.steps && wd.steps.length)) return false;
+  const cap = Math.max(1, Math.min(worldCount(), (save && save.unlocked) || 1));
+  return id <= cap;
 }
 function levelUnlocked(id, idx) {
   if (!worldUnlocked(id)) return false;
