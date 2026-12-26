@@ -2273,7 +2273,7 @@ class JarsPlayScene extends Phaser.Scene {
     const key = this.queue[this.play.i];
     const o = JAR_OBJ[key];
     if (!o) return;
-    if (this.nameTag) { try { this.nameTag.destroy(); } catch (e) {} this.nameTag = null; }
+    if (this.nameChip) { try { this.nameChip.destroy(); } catch (e) {} this.nameChip = null; }
     const img = this.add.image(STAGE_W / 2, this.objY - 120, o.img).setAlpha(0);
     const h = 168, wpx = img.frame.width * (h / img.frame.height);
     img.setDisplaySize(wpx, h);
@@ -2282,9 +2282,19 @@ class JarsPlayScene extends Phaser.Scene {
     this.tweens.add({ targets: img, y: this.objY, alpha: 1, duration: 320, ease: 'Back.out' });
     this.obj = img;
     this.objKey = key;
-    this.nameTag = T(this, STAGE_W / 2, this.objY + 76, o.name, 25, '#4a2208').setDepth(21);
-    this.nameTag.setStroke('#fff8e7', 5);
-    fitText(this.nameTag, 206, 14);
+    /* شيب الاسم فوق العنصر — اللوحة اللي على الطبق بتفضل فاضية */
+    if (this.nameChip) { try { this.nameChip.destroy(); } catch (e) {} this.nameChip = null; }
+    const chipTxt = T(this, 0, 0, o.name, 26, '#4a2208').setDepth(23);
+    fitText(chipTxt, 260, 16);
+    const chipW = Math.max(130, chipTxt.width + 46), chipH = 48;
+    let chipY = this.objY - 84 - 12 - chipH / 2;
+    if (chipY - chipH / 2 < 8) chipY = this.objY + 84 + 34;
+    const chipBg = this.add.graphics().setDepth(22);
+    chipBg.fillStyle(0xfff8e7, 0.97); chipBg.lineStyle(4, 0xc8792c, 1);
+    chipBg.fillRoundedRect(STAGE_W / 2 - chipW / 2, chipY - chipH / 2, chipW, chipH, chipH / 2);
+    chipBg.strokeRoundedRect(STAGE_W / 2 - chipW / 2, chipY - chipH / 2, chipW, chipH, chipH / 2);
+    chipTxt.setPosition(STAGE_W / 2, chipY);
+    this.nameChip = this.add.container(0, 0, [chipBg, chipTxt]).setDepth(22);
     this.time.delayedCall(340, () => AUDIO.play(this, o.audio));
 
     let dragging = false;
